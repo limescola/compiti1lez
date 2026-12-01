@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compiti – settimana 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: дружелюбный рабочий блокнот на неделю – коротко, понятно, можно заниматься одной
+   IDEA: тетрадь на столике у моря – синие изразцы майолики и лимоны, как на странице первого урока
+   PICTURE: полоса изразцов с лимонной веткой и шесть «дней» как вкладки
+   COLOUR and TYPE: синий майолики, лимонный, терракотовый акцент; Playfair Display + Nunito Sans
+   LAYOUT: шапка, лента дней, каждый день – правило, упражнения с проверкой; итог с копированием */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1730);--ink:light-dark(#14213d,#edf2fc);--mute:light-dark(#55617a,#a9b6d3);
+--blue:light-dark(#1d4f9a,#8fb3f0);--field:light-dark(#1d4f9a,#102657);--soft:light-dark(#eef3fb,#122449);
+--line:light-dark(#d3ddef,#233a6b);--lemon:#f2c230;--red:light-dark(#c4402a,#ff8f78);--ok:light-dark(#2f7d4a,#7fd49a);--card:light-dark(#ffffff,#0f1f40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+h1,h2{font-family:"Playfair Display",Georgia,serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);color:var(--blue)}
+h3{font-size:18px;margin:26px 0 8px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.band:nth-of-type(even){background:var(--soft)}
+.wrap{max-width:1000px;margin:0 auto}
+.hero{background:var(--field);color:#fff}
+.hero svg{display:block;width:100%;height:clamp(130px,18vw,200px)}
+.hero .in{padding:8px max(5vw,16px) clamp(26px,4vw,44px);max-width:1000px;margin:0 auto}
+.hero h1{font-size:clamp(34px,6vw,56px)}
+.hero p{max-width:640px;font-size:17px;opacity:.92;margin:12px 0 0}
+.meter{display:flex;align-items:center;gap:12px;margin-top:18px;max-width:520px}
+.meter .track{flex:1;height:12px;background:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.meter .fill{height:100%;background:var(--lemon);border-radius:999px;transition:width .5s}
+.meter b{white-space:nowrap;font-variant-numeric:tabular-nums}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;padding:8px max(5vw,12px);max-width:1000px;margin:0 auto;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;font-weight:700;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--soft)}
+nav a b{color:var(--red);margin-right:4px}
+@media(max-width:900px){nav{position:static}}
+.when{color:var(--red);font-weight:800;font-size:14px;margin-bottom:6px}
+.lead{color:var(--mute);max-width:680px;margin:10px 0 18px}
+.rule{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--lemon);border-radius:12px;padding:14px 18px;max-width:760px}
+.rule p{margin:4px 0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:15px;min-width:640px;width:100%;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+th{background:var(--soft);font-weight:800}
+td:first-child{color:var(--mute);font-weight:700}
+.ex{display:grid;gap:8px;max-width:760px}
+.item{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;align-items:start;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.item .n{color:var(--mute);font-weight:800;font-variant-numeric:tabular-nums;padding-top:9px}
+.item .s{font-size:17px}
+.item .hint{color:var(--mute);font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+input[type=text],textarea{font:16px "Nunito Sans";padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:44px}
+input[type=text]{width:min(100%,320px)}
+textarea{width:100%;min-height:180px}
+input.ok{border-color:var(--ok);box-shadow:0 0 0 2px var(--ok)}input.bad{border-color:var(--red);box-shadow:0 0 0 2px var(--red)}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;font-weight:700}
+button:hover{border-color:var(--blue)}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--lemon);outline-offset:2px}
+.primary{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.right{background:var(--ok)!important;color:var(--bg)!important;border-color:var(--ok)!important}
+.wrong{background:var(--red)!important;color:var(--bg)!important;border-color:var(--red)!important;opacity:.85}
+.fix{font-size:14px;color:var(--red);min-height:0}
+.fix.good{color:var(--ok)}
+.ans{margin-top:6px;padding:8px 12px;background:var(--soft);border-radius:10px;font-weight:700}
+.link{background:none;border:0;color:var(--blue);padding:0;min-height:32px;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.words{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:8px;max-width:900px}
+.w{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+.w i{font-style:normal;font-family:"Playfair Display",serif;font-size:18px}
+.w span{color:var(--mute);font-size:14px;text-align:right}
+.say{min-height:36px;padding:4px 10px;font-size:14px;flex:none}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:760px;margin:10px 0}
+.days div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 6px;text-align:center;font-weight:700}
+.days div small{display:block;color:var(--mute);font-weight:400;font-size:13px}
+.days div:last-child{border-color:var(--red)}
+@media(max-width:600px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.check{display:flex;gap:10px;align-items:center;margin-top:16px;font-weight:700}
+.check input{width:22px;height:22px;accent-color:var(--blue)}
+.res{background:var(--field)!important;color:#fff}
+.res h2{color:var(--lemon)}
+.res pre{white-space:pre-wrap;background:rgba(0,0,0,.2);border-radius:12px;padding:14px;font-size:14px;max-width:720px}
+.res button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.res .primary{background:var(--lemon);color:#14213d;border-color:var(--lemon)}
+.rule h4{margin:14px 0 4px;font-size:16px;color:var(--blue)}
+.rule h4:first-child{margin-top:0}
+.rule ul{margin:4px 0;padding-left:20px}.rule li{margin:2px 0}
+.mini{border-collapse:collapse;min-width:0;width:auto;margin:6px 0;font-size:15px;background:transparent}
+.mini td,.mini th{padding:4px 12px 4px 0;border-bottom:1px solid var(--line)}
+.mini td:first-child{color:inherit;font-weight:400}
+.ex-it{font-style:italic}
+.tip{background:var(--soft);border-radius:10px;padding:8px 12px;margin:8px 0;font-size:15px}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center}
+</style>
+</head>
+<body>
+<header class="hero">
+  <svg viewBox="0 0 1200 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Изразцы майолики и лимонная ветка">
+    <defs>
+      <pattern id="tile" width="76" height="76" patternUnits="userSpaceOnUse">
+        <rect width="76" height="76" fill="#f7f9fd"/>
+        <g fill="#1d4f9a"><circle cx="0" cy="0" r="22"/><circle cx="76" cy="0" r="22"/><circle cx="0" cy="76" r="22"/><circle cx="76" cy="76" r="22"/></g>
+        <g fill="#f7f9fd"><circle cx="0" cy="0" r="12"/><circle cx="76" cy="0" r="12"/><circle cx="0" cy="76" r="12"/><circle cx="76" cy="76" r="12"/></g>
+        <path d="M38 14 L45 31 L62 38 L45 45 L38 62 L31 45 L14 38 L31 31Z" fill="#f2c230"/>
+        <circle cx="38" cy="38" r="6" fill="#c4402a"/>
+        <rect width="76" height="76" fill="none" stroke="#c9d6ec" stroke-width="1.5"/>
+      </pattern>
+      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#1d4f9a" stop-opacity="0"/><stop offset="1" stop-color="#1d4f9a" stop-opacity=".95"/></linearGradient>
+      <radialGradient id="lem" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#f6cf3a"/><stop offset="1" stop-color="#d99e12"/></radialGradient>
+      <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6fb35a"/><stop offset="1" stop-color="#2d6b35"/></linearGradient>
+      <g id="lf"><ellipse rx="34" ry="12" fill="url(#leaf)"/><path d="M-32 0 H32" stroke="#bfe3a8" stroke-width="1.5" opacity=".7"/></g>
+      <g id="lm"><ellipse cx="3" cy="6" rx="30" ry="22" fill="#000" opacity=".18"/><ellipse rx="30" ry="22" fill="url(#lem)"/><ellipse cx="29" cy="0" rx="6" ry="4" fill="#d99e12"/></g>
+    </defs>
+    <rect width="1200" height="200" fill="url(#tile)"/>
+    <rect width="1200" height="200" fill="url(#shade)"/>
+    <g transform="translate(860 0)">
+      <path d="M-40 -10 C 40 40, 110 60, 330 30" stroke="#5a3b1e" stroke-width="7" fill="none" stroke-linecap="round"/>
+      <use href="#lf" transform="translate(30 40) rotate(35)"/><use href="#lf" transform="translate(95 64) rotate(-20)"/>
+      <use href="#lf" transform="translate(190 58) rotate(28)"/><use href="#lf" transform="translate(255 48) rotate(-32)"/>
+      <use href="#lm" transform="translate(70 100) rotate(70)"/><use href="#lm" transform="translate(160 112) rotate(95)"/><use href="#lm" transform="translate(232 94) rotate(80)"/>
+    </g>
+  </svg>
+  <div class="in">
+    <h1>Compiti – settimana 1</h1>
+    <p>Домашка до следующего урока: закрываем то, что всплыло на первом занятии. 5 дней по 30–45 минут. В каждом дне – короткое правило и упражнения, которые проверяются сами. В конце скопируй итог и пришли мне.</p>
+    <div class="meter"><div class="track"><div class="fill" id="pfill"></div></div><b id="ptxt"></b></div>
+  </div>
+</header>
+
+<nav aria-label="Дни"><div class="scroll">
+  <a href="#ogni"><b>★</b>Каждый день</a><a href="#g1"><b>1</b>Verbi</a><a href="#modali"><b>1</b>Модальные</a><a href="#g2"><b>2</b>Andare / venire</a><a href="#cesono"><b>2</b>C'è / ci sono</a><a href="#g3"><b>3</b>L'ora</a><a href="#g4"><b>4</b>Mi piace, di / a</a><a href="#g5"><b>5</b>Traduzione</a><a href="#fine"><b>✓</b>Итог</a>
+</div></nav>
+
+<main>
+<section class="band" id="ogni"><div class="wrap">
+  <h2>Ogni giorno: каждый день, 10 минут</h2>
+  <p class="lead">Слушаем песню, повторяем дни недели и слова с урока. Нажми «▶», чтобы услышать произношение (в браузере с итальянским голосом).</p>
+  <h3>I giorni della settimana</h3>
+  <div class="days" id="days"></div>
+  <div class="rule"><p><b>lunedì</b> – в (этот) понедельник · <b>il lunedì</b> – по понедельникам, каждый понедельник.</p><p>Все дни мужского рода, кроме <b>la domenica</b>.</p></div>
+  <p><a href="https://youtu.be/tcSwrytvNWA">Песня «Sabato sera» на YouTube</a> · <a href="https://m.lyrsense.com/bruno_filippini/sabato_sera">Текст с переводом</a></p>
+  <h3>Parole della lezione</h3>
+  <div class="words" id="words"></div>
+  <h3>Pronuncia: послушай и повтори 3 раза</h3>
+  <p class="lead" style="margin-top:0">Следи за гласными: «a» и «o» всегда четкие, без русского «аканья»: la-vo-ra-re, а не «лавурари».</p>
+  <div class="words" id="pron"></div>
+</div></section>
+
+<section class="band" id="g1"><div class="wrap">
+  <div class="when">Giorno 1</div>
+  <h2>Avere, andare, venire, sapere + модальные</h2>
+  <p class="lead">Эти глаголы неправильные – их просто учим. Выпиши таблицу от руки, прочитай вслух, потом сделай упражнение, не подглядывая.</p>
+  <div class="tip" style="max-width:760px"><b>Сначала посмотри видео:</b> урок 19 твоего курса «Potere. Volere. Dovere. Vieni con me?» – <a href="https://linguadavid.com/uchim-online/uroven-a1.html">linguadavid.com, уровень A1</a>. Там же sapere, dire и как пригласить: <i>Ti va? Hai voglia di…? Che ne dici di…?</i> Потом выпиши таблицу, прочитай правила ниже и сделай упражнение.</div>
+  <div class="scroll"><table><thead><tr><th></th><th>avere</th><th>andare</th><th>venire</th><th>sapere</th><th>dovere</th><th>potere</th><th>volere</th></tr></thead><tbody id="conjT"></tbody></table></div>
+  <div class="rule" style="margin-top:14px">
+    <h4>Как их запомнить: ищем закономерности</h4>
+    <ul>
+      <li><b>noi</b> у всех кончается на <b>-iamo</b>: abbiamo, andiamo, veniamo, sappiamo, dobbiamo, possiamo, vogliamo.</li>
+      <li><b>voi</b> почти всегда «правильный» – от инфинитива: and<b>are</b> → and<b>ate</b>, ven<b>ire</b> → ven<b>ite</b>, dov<b>ere</b> → dov<b>ete</b>.</li>
+      <li>Неправильность сидит в <b>io, tu, lui, loro</b> – их и учим:
+        <br><b>andare</b>: vad- / va- → vado, vai, va, vanno (но andiamo, andate)
+        <br><b>venire</b>: veng- для io и loro (vengo, vengono), vien- для tu и lui (vieni, viene)
+        <br><b>volere</b>: vogli- (voglio, vogliono), но tu vuoi, lui vuole
+        <br><b>potere</b>: poss- (posso, possono), но tu puoi, lui può</li>
+      <li><b>avere</b>: буква h не читается – ho = «о», hanno = «анно». Она нужна, чтобы отличить ho (имею) от o (или), ha от a (в, к). Все правила про dovere, potere, volere и sapere – ниже.</li>
+    </ul>
+  </div>
+  <h3 id="modali">Модальные глаголы: все правила</h3>
+  <div class="rule">
+    <h4>1. Что это за глаголы</h4>
+    <p><b>dovere</b> – должна, надо · <b>potere</b> – могу, можно · <b>volere</b> – хочу. К ним близок <b>sapere</b> – умею. Обычно после них идет второй глагол, который говорит, <i>что</i> именно должна, могу или хочу.</p>
+
+    <h4>2. Формы в настоящем времени</h4>
+    <table class="mini">
+      <tr><th></th><th>dovere</th><th>potere</th><th>volere</th><th>sapere</th></tr>
+      <tr><td>io</td><td>devo</td><td>posso</td><td>voglio</td><td>so</td></tr>
+      <tr><td>tu</td><td>devi</td><td>puoi</td><td>vuoi</td><td>sai</td></tr>
+      <tr><td>lui / lei</td><td>deve</td><td>può</td><td>vuole</td><td>sa</td></tr>
+      <tr><td>noi</td><td>dobbiamo</td><td>possiamo</td><td>vogliamo</td><td>sappiamo</td></tr>
+      <tr><td>voi</td><td>dovete</td><td>potete</td><td>volete</td><td>sapete</td></tr>
+      <tr><td>loro</td><td>devono</td><td>possono</td><td>vogliono</td><td>sanno</td></tr>
+    </table>
+    <p>В <b>può</b> ударение на конце – поэтому знак над o. <b>Vuoi</b> и <b>puoi</b> – одна схема: «вуой», «пуой».</p>
+
+    <h4>3. Главное правило: модальный + инфинитив, без предлога</h4>
+    <p class="ex-it">Devo lavorare. Posso entrare? Voglio dormire. So cucinare.</p>
+    <div class="tip">Частая ошибка (как в английском want <b>to</b>): не <s>devo di lavorare</s>, не <s>voglio a mangiare</s>. Предлога нет никогда.</div>
+    <p>Отрицание – <b>non</b> перед модальным глаголом: <i>Non devo lavorare. Non posso venire. Non voglio uscire.</i></p>
+    <p>Вопрос – тот же порядок слов, только интонация вверх: <i>Puoi venire?</i></p>
+
+    <h4>4. Dovere – долг, необходимость и предположение</h4>
+    <ul>
+      <li><b>надо, должна</b>: <i>Domani devo alzarmi presto.</i> – Завтра мне надо рано встать.</li>
+      <li><b>наверное</b> (догадка): <i>Deve essere stanca.</i> – Она, наверное, устала.</li>
+      <li><b>быть должной</b> (деньги, услугу) – уже без второго глагола: <i>Ti devo dieci euro.</i> – Я тебе должна 10 евро.</li>
+    </ul>
+    <p>«Не надо» – <i>Non devi preoccuparti</i> – тебе не нужно волноваться.</p>
+
+    <h4>5. Potere – возможность и разрешение</h4>
+    <ul>
+      <li><b>могу</b> (есть возможность): <i>Stasera non posso, devo studiare.</i></li>
+      <li><b>можно?</b> (разрешение): <i>Posso entrare? Posso fare una domanda?</i></li>
+      <li><b>просьба</b>: <i>Puoi ripetere, per favore?</i> – Можешь повторить? Еще вежливее – <b>potresti</b>, это condizionale, пока запомни как фразу.</li>
+      <li><b>можно / нельзя</b> вообще: <i>Si può pagare con la carta? Qui non si può fumare.</i></li>
+    </ul>
+
+    <h4>6. Volere – желание</h4>
+    <ul>
+      <li>+ глагол: <i>Voglio imparare l'italiano.</i></li>
+      <li>+ существительное, без второго глагола: <i>Voglio un caffè.</i></li>
+      <li><b>Voglio</b> звучит прямо, почти требовательно. В кафе и магазине вежливо говорить <b>vorrei</b> – «я бы хотела»: <i>Vorrei un cappuccino, per favore.</i></li>
+      <li><b>voler dire</b> – значить: <i>Cosa vuol dire «fatica»?</i> – Что значит «fatica»?</li>
+    </ul>
+
+    <h4>7. Sapere или potere – «уметь» или «мочь»</h4>
+    <table class="mini">
+      <tr><td><b>So</b> nuotare.</td><td>Я умею плавать (научилась).</td></tr>
+      <tr><td>Oggi non <b>posso</b> nuotare.</td><td>Сегодня не могу (обстоятельства: холодно, нет времени).</td></tr>
+      <tr><td>Non <b>riesco a</b> nuotare.</td><td>Не получается (пытаюсь, но не выходит).</td></tr>
+    </table>
+    <p>По-русски все три – «могу / не могу», а итальянец всегда выбирает по смыслу.</p>
+
+    <h4>8. Куда ставить местоимения: два варианта, оба правильные</h4>
+    <table class="mini">
+      <tr><td>перед модальным</td><td class="ex-it"><b>Lo</b> devo fare. · <b>Mi</b> devo alzare.</td></tr>
+      <tr><td>слитно с инфинитивом</td><td class="ex-it">Devo far<b>lo</b>. · Devo alzar<b>mi</b>.</td></tr>
+    </table>
+    <p>Во втором варианте у инфинитива отпадает последняя <b>-e</b>: fare → far<b>lo</b>, alzare → alzar<b>mi</b>. Это пригодится, когда будем проходить местоимения и возвратные глаголы.</p>
+
+    <h4>9. Короткие ответы</h4>
+    <p class="ex-it">Posso? – Certo! / Prego! · Puoi venire? – Sì, posso. / No, non posso. · Vuoi un caffè? – Sì, grazie! / Volentieri! · Sai cucinare? – Un po'. / Non lo so fare.</p>
+
+    <h4>10. Как пригласить и ответить (из урока 19)</h4>
+    <table class="mini">
+      <tr><td class="ex-it">Vuoi venire con me?</td><td>Хочешь пойти со мной?</td></tr>
+      <tr><td class="ex-it">Ti va di andare al cinema?</td><td>Не хочешь сходить в кино? (мягко)</td></tr>
+      <tr><td class="ex-it">Hai voglia di un gelato?</td><td>Хочется мороженого?</td></tr>
+      <tr><td class="ex-it">Che ne dici di andare al mare?</td><td>Как насчет поехать на море?</td></tr>
+      <tr><td class="ex-it">Sì, volentieri! / Perché no?</td><td>Да, с удовольствием! / Почему бы нет?</td></tr>
+      <tr><td class="ex-it">Mi dispiace, non posso, devo lavorare.</td><td>Извини, не могу, мне надо работать.</td></tr>
+      <tr><td class="ex-it">Non lo so, forse.</td><td>Не знаю, может быть.</td></tr>
+    </table>
+    <div class="tip"><b>Шпаргалка:</b> devo / posso / voglio / so + инфинитив · без предлога · non – перед модальным · в кафе vorrei, а не voglio.</div>
+  </div>
+
+  <h3>Впиши нужную форму</h3>
+  <div class="ex" id="e1"></div>
+  <div class="row"><button class="primary" data-check="e1">Проверить</button><button data-show="e1">Показать ответы</button></div>
+</div></section>
+
+<section class="band" id="g2"><div class="wrap">
+  <div class="when">Giorno 2</div>
+  <h2>Andare или venire? · C'è / ci sono</h2>
+  <div class="rule">
+    <h4>Главное – точка зрения</h4>
+    <p>По-русски и то, и другое – «идти / ехать». В итальянском выбор зависит от того, <b>куда</b> движение относительно собеседника:</p>
+    <table class="mini">
+      <tr><td><b>andare</b></td><td>движение «отсюда туда», в любое третье место</td><td class="ex-it">Vado al cinema. Andiamo a Roma.</td></tr>
+      <tr><td><b>venire</b></td><td>движение к собеседнику, к месту, где он будет, или вместе с ним</td><td class="ex-it">Vieni da me? Vieni con me al cinema?</td></tr>
+      <tr><td><b>venire da</b></td><td>откуда ты родом</td><td class="ex-it">Vengo dalla Russia. Da dove vieni?</td></tr>
+    </table>
+    <div class="tip">Ловушка: когда тебя зовут («Даша, иди сюда!»), отвечают <b>Vengo!</b> или <b>Arrivo!</b> – ты идешь к тому, кто зовет. «Vado!» здесь прозвучит странно.</div>
+    <h4>Какой предлог после andare</h4>
+    <table class="mini">
+      <tr><td><b>a</b> + город</td><td class="ex-it">vado a Roma, a Milano</td></tr>
+      <tr><td><b>in</b> + страна, регион, многие места</td><td class="ex-it">vado in Italia, in ufficio, in palestra, in banca</td></tr>
+      <tr><td><b>a</b> + несколько слов</td><td class="ex-it">vado a casa, a scuola, a teatro, a letto</td></tr>
+      <tr><td><b>al / alla</b> (a + артикль)</td><td class="ex-it">vado al cinema, al mare, alla stazione</td></tr>
+      <tr><td><b>da</b> + человек</td><td class="ex-it">vado da Marco, dal medico; vieni da me</td></tr>
+    </table>
+    <p>Слитные предлоги (al, dal…) будем подробно разбирать на уроке – пока просто запомни эти примеры как фразы.</p>
+  </div>
+  <h3>Выбери вариант</h3>
+  <div class="ex" id="e2"></div>
+
+  <h3 id="cesono">C'è / ci sono: все правила</h3>
+  <div class="rule">
+    <h4>1. Что значит</h4>
+    <p><b>c'è</b> = ci + è – «есть, имеется, находится» про одну вещь. <b>ci sono</b> – то же про несколько. По-русски чаще всего переводим «есть» или вообще никак:</p>
+    <p class="ex-it">C'è un bar qui vicino. – Здесь рядом есть бар.<br>Nella mia città ci sono molti parchi. – В моем городе много парков.</p>
+    <h4>2. C'è или ci sono – смотрим на то, что после</h4>
+    <table class="mini">
+      <tr><td><b>c'è</b> + единственное число</td><td class="ex-it">c'è un problema, c'è il sole, c'è un bar</td></tr>
+      <tr><td><b>ci sono</b> + множественное</td><td class="ex-it">ci sono due problemi, ci sono molti turisti</td></tr>
+    </table>
+    <p>Часто после них – <b>un, una, due, molti, alcuni</b>: мы сообщаем, что что-то <i>существует</i> в каком-то месте.</p>
+    <h4>3. Вопрос и отрицание</h4>
+    <p class="ex-it">C'è una farmacia qui vicino? – Sì, c'è. / No, non c'è.<br>Ci sono domande? – No, non ci sono domande.</p>
+    <p><b>non</b> ставим перед ci: <i>non c'è, non ci sono</i>.</p>
+    <h4>4. C'è или è – самая частая путаница</h4>
+    <table class="mini">
+      <tr><td><b>c'è</b></td><td>сообщаем, что что-то есть (новая информация)</td><td class="ex-it">C'è un libro sul tavolo. – На столе (лежит) книга.</td></tr>
+      <tr><td><b>è</b></td><td>говорим, где находится уже известная вещь</td><td class="ex-it">Il libro è sul tavolo. – Книга на столе.</td></tr>
+    </table>
+    <p>Поэтому: <i>Scusi, <b>c'è</b> una stazione qui vicino?</i> (есть ли вообще), но <i>Dove <b>è</b> la stazione?</i> (где та самая). В разговоре <i>Dov'è…?</i></p>
+    <h4>5. Полезные фразы</h4>
+    <table class="mini">
+      <tr><td class="ex-it">C'è Marco?</td><td>Марко здесь / дома? (по телефону, в дверях)</td></tr>
+      <tr><td class="ex-it">Che c'è? / Cosa c'è?</td><td>Что случилось? В чем дело?</td></tr>
+      <tr><td class="ex-it">C'è il sole. C'è vento.</td><td>Солнечно. Ветрено.</td></tr>
+      <tr><td class="ex-it">Non c'è problema!</td><td>Без проблем!</td></tr>
+      <tr><td class="ex-it">Che cosa c'è in frigo?</td><td>Что есть в холодильнике?</td></tr>
+    </table>
+    <div class="tip"><b>Шпаргалка:</b> c'è + одна вещь · ci sono + много · non – перед ci · где та самая вещь – è.</div>
+  </div>
+  <h3>C'è, ci sono или è?</h3>
+  <div class="ex" id="e2b"></div>
+  <div class="rule" style="margin-top:14px"><p><b>Мини-задание вслух:</b> опиши свою комнату или улицу 5 предложениями: <i>Nella mia stanza c'è… ci sono… Non c'è…</i></p></div>
+</div></section>
+
+<section class="band" id="g3"><div class="wrap">
+  <div class="when">Giorno 3</div>
+  <h2>Che ore sono? A che ora?</h2>
+  <div class="rule">
+    <h4>Который час? – Che ore sono? / Che ora è?</h4>
+    <p>Часы во множественном числе, поэтому <b>sono le</b> + число (подразумевается le ore):</p>
+    <p class="ex-it">Sono le due. Sono le nove. Sono le undici.</p>
+    <p>Но <b>è</b> с единственным числом и полуднем / полуночью: <i>È l'una. È mezzogiorno. È mezzanotte.</i></p>
+    <h4>Минуты</h4>
+    <table class="mini">
+      <tr><td>9:10</td><td class="ex-it">sono le nove <b>e</b> dieci</td><td>«и» + минуты</td></tr>
+      <tr><td>9:15</td><td class="ex-it">sono le nove <b>e un quarto</b></td><td>четверть</td></tr>
+      <tr><td>9:30</td><td class="ex-it">sono le nove <b>e mezza</b></td><td>половина</td></tr>
+      <tr><td>9:45</td><td class="ex-it">sono le dieci <b>meno un quarto</b></td><td>без четверти десять</td></tr>
+      <tr><td>9:50</td><td class="ex-it">sono le dieci <b>meno</b> dieci</td><td>без десяти</td></tr>
+    </table>
+    <p>В разговоре часто говорят по 12-часовой схеме и уточняют: <i>di mattina</i> (утра), <i>del pomeriggio</i> (дня), <i>di sera</i> (вечера), <i>di notte</i> (ночи). В расписаниях и официально – 24 часа: <i>sono le diciassette e trenta</i>. Можно и без «meno»: <i>sono le quattro e quarantacinque</i> – тоже правильно.</p>
+    <h4>Во сколько? – A che ora?</h4>
+    <p>Отвечаем с предлогом <b>a</b>, который сливается с артиклем:</p>
+    <table class="mini">
+      <tr><td><b>alle</b> + час</td><td class="ex-it">alle nove, alle sei e mezza</td><td>a + le</td></tr>
+      <tr><td><b>all'</b>una</td><td class="ex-it">all'una</td><td>a + l'</td></tr>
+      <tr><td><b>a</b> mezzogiorno / mezzanotte</td><td class="ex-it">a mezzogiorno</td><td>без артикля</td></tr>
+      <tr><td><b>dalle … alle</b></td><td class="ex-it">lavoro dalle nove alle cinque</td><td>с … до</td></tr>
+      <tr><td><b>verso le</b></td><td class="ex-it">torno verso le otto</td><td>около</td></tr>
+    </table>
+    <div class="tip">Частая ошибка – забыть предлог: не <s>Comincio nove</s>, а <b>Comincio alle nove</b>.</div>
+  </div>
+  <h3>Напиши время словами</h3>
+  <div class="ex" id="e3"></div>
+  <div class="row"><button class="primary" data-check="e3">Проверить</button><button data-show="e3">Показать ответы</button></div>
+  <h3>Вставь предлог: alle, all', a, dalle</h3>
+  <div class="ex" id="e3b"></div>
+</div></section>
+
+<section class="band" id="g4"><div class="wrap">
+  <div class="when">Giorno 4</div>
+  <h2>Mi piace / mi piacciono · глаголы с di и a</h2>
+  <div class="rule">
+    <h4>Как устроено</h4>
+    <p>Так же, как по-русски «мне нравится»: тот, <b>кому</b> нравится, – в форме «мне / тебе», а глагол согласуется с тем, <b>что</b> нравится.</p>
+    <table class="mini">
+      <tr><td><b>piace</b></td><td>одна вещь или глагол</td><td class="ex-it">Mi piace la pizza. Mi piace leggere.</td></tr>
+      <tr><td><b>piacciono</b></td><td>несколько вещей</td><td class="ex-it">Mi piacciono i film italiani.</td></tr>
+    </table>
+    <p>Ударение: pi-<b>À</b>c-cio-no, не «пьячОно».</p>
+    <h4>Кому нравится</h4>
+    <table class="mini"><tr><td class="ex-it">mi piace</td><td>мне</td><td class="ex-it">ci piace</td><td>нам</td></tr><tr><td class="ex-it">ti piace</td><td>тебе</td><td class="ex-it">vi piace</td><td>вам</td></tr><tr><td class="ex-it">gli piace / le piace</td><td>ему / ей</td><td class="ex-it">gli piace</td><td>им</td></tr></table>
+    <div class="tip">Не забудь артикль! По-итальянски говорят <b>Mi piace la musica</b>, а не <s>Mi piace musica</s>, когда речь о чем-то в целом.</div>
+    <h4>Отрицание и «мне тоже»</h4>
+    <p class="ex-it">Non mi piace il caffè. – Не люблю кофе.</p>
+    <p><i>Anche a me!</i> – Мне тоже нравится. <i>Neanche a me!</i> – Мне тоже не нравится.</p>
+  </div>
+  <h3>Piace или piacciono?</h3>
+  <div class="ex" id="e4"></div>
+  <div class="rule" style="margin-top:20px">
+    <h4>Глагол + предлог + инфинитив</h4>
+    <p>Когда после глагола идет другой глагол, между ними часто стоит предлог. Его нельзя вывести логически – учим глагол сразу вместе с предлогом, как одно целое: не «finire», а «finire di».</p>
+    <table class="mini">
+      <tr><th>с di</th><th>с a</th><th>без предлога</th></tr>
+      <tr><td class="ex-it">finire di lavorare</td><td class="ex-it">cominciare a studiare</td><td class="ex-it">dovere lavorare</td></tr>
+      <tr><td class="ex-it">avere bisogno di dormire</td><td class="ex-it">andare a mangiare</td><td class="ex-it">potere venire</td></tr>
+      <tr><td class="ex-it">decidere di partire</td><td class="ex-it">fare fatica a parlare</td><td class="ex-it">volere imparare</td></tr>
+      <tr><td class="ex-it">smettere di fumare</td><td class="ex-it">imparare a cucinare</td><td class="ex-it">sapere nuotare</td></tr>
+    </table>
+    <p><b>avere bisogno di</b> работает и с существительным: <i>Ho bisogno di un caffè.</i></p>
+    <div class="tip">Лайфхак: заведи в словаре колонки «di», «a», «–» и записывай туда каждый новый глагол.</div>
+  </div>
+  <h3>Di, a или ничего?</h3>
+  <div class="ex" id="e4b"></div>
+</div></section>
+
+<section class="band" id="g5"><div class="wrap">
+  <div class="when">Giorno 5</div>
+  <h2>Traduzione: переведи на итальянский</h2>
+  <p class="lead">Сначала скажи вслух, потом напиши, потом открой ответ и сравни. Если ответ отличается, но смысл тот же – это нормально, отметь «как у меня».</p>
+  <div class="ex" id="e5"></div>
+</div></section>
+
+<section class="band res" id="fine"><div class="wrap">
+  <h2>Итог недели</h2>
+  <p style="opacity:.9;max-width:640px">Собирается сам. Нажми «Скопировать» и пришли мне.</p>
+  <div class="row"><button class="primary" id="copy">Скопировать итог</button><button id="reset">Начать заново</button><span id="msg" aria-live="polite"></span></div>
+  <pre id="sum"></pre>
+</div></section>
+</main>
+<footer>Compiti · settimana 1 · ответы сохраняются только в этом браузере</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='compiti-s1';
+let S={inp:{},ch:{},tr:{}};
+try{const d=JSON.parse(localStorage.getItem(KEY));if(d)S={...S,...d}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};sum()};
+const norm=s=>String(s||'').trim().toLowerCase().replace(/[’`]/g,"'").replace(/[.!?]+$/,'').replace(/\s+/g,' ').replace(/ò/g,'o').replace(/à/g,'a').replace(/è|é/g,'e').replace(/ù/g,'u').replace(/ì/g,'i');
+let voices=[];try{const ld=()=>voices=speechSynthesis.getVoices();ld();speechSynthesis.onvoiceschanged=ld}catch(e){}
+const speak=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='it-IT';u.rate=.85;const v=voices.find(v=>v.lang&&v.lang.startsWith('it'));if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}};
+
+const DAYS=[['lunedì','пн'],['martedì','вт'],['mercoledì','ср'],['giovedì','чт'],['venerdì','пт'],['sabato','сб'],['domenica','вс']];
+$('#days').innerHTML=DAYS.map(d=>`<div>${d[0]}<small>${d[1]}</small></div>`).join('');
+const WORDS=[['lo zio / la zia','дядя / тетя'],["l'insegnante",'учитель, преподаватель'],['il paziente','пациент'],['tornare','возвращаться'],['cominciare a','начинать (что-то делать)'],['finire di','заканчивать (что-то делать)'],['fare fatica a','с трудом что-то делать'],['Che fatica!','Как же тяжело!'],['Sono stanca','Я устала'],['Non lo so','Я не знаю'],['Boh','Без понятия (разг.)'],['Volentieri! / Con piacere!','С удовольствием!'],['adesso / ora','сейчас'],['la palestra','спортзал'],["l'indirizzo",'адрес'],['il fine settimana','выходные']];
+const PRON=[['lavorare','лаворАре'],['studiare','студьЯре'],['studiando','студьЯндо'],['piacciono','пьЯччоно'],['vengono','вЕнгоно'],['vogliono','вОльоно'],['sappiamo','саппьЯмо'],['dobbiamo','доббьЯмо'],["l'insegnante",'линсеньЯнте'],['settimana','сеттимАна']];
+const wl=(arr,id)=>{$(id).innerHTML=arr.map((w,i)=>`<div class="w"><i>${w[0]}</i><span>${w[1]}</span><button class="say" data-say="${esc(w[0])}" aria-label="Послушать ${esc(w[0])}">▶</button></div>`).join('')};
+wl(WORDS,'#words');wl(PRON,'#pron');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]');if(b)speak(b.dataset.say.replace(/ \/ /g,', '))});
+
+const CT=[['io','ho','vado','vengo','so','devo','posso','voglio'],['tu','hai','vai','vieni','sai','devi','puoi','vuoi'],['lui / lei','ha','va','viene','sa','deve','può','vuole'],['noi','abbiamo','andiamo','veniamo','sappiamo','dobbiamo','possiamo','vogliamo'],['voi','avete','andate','venite','sapete','dovete','potete','volete'],['loro','hanno','vanno','vengono','sanno','devono','possono','vogliono']];
+$('#conjT').innerHTML=CT.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+/* input exercises: [sentence with ___, hint, [answers]] */
+const E1=[['Noi ___ due gatti.','avere',['abbiamo']],['Loro ___ al cinema stasera.','andare',['vanno']],['Tu ___ con me?','venire',['vieni']],['Io non lo ___.','sapere',['so']],['Voi ___ studiare.','dovere',['dovete']],['Lei ___ venire domani?','potere',['può']],['Io ___ un caffè.','volere',['voglio']],['Loro ___ da Mosca.','venire',['vengono']],['Voi ___ tempo stasera?','avere',['avete']],['Noi ___ a Roma a luglio.','andare',['andiamo']],['Tu ___ cucinare?','sapere',['sai']],['Loro non ___ uscire.','potere',['possono']],['Noi ___ lavorare domani.','dovere',['dobbiamo']],['Voi ___ mangiare qualcosa?','volere',['volete']],['Marco ___ in palestra il sabato.','andare',['va']],['Io ___ alle otto.','venire',['vengo']]];
+const E3=[['09:00','',['sono le nove']],['13:00','',["e l'una",'sono le tredici']],['17:30','',['sono le cinque e mezza','sono le cinque e mezzo','sono le cinque e trenta','sono le diciassette e trenta','sono le diciassette e mezza']],['08:15','',['sono le otto e un quarto','sono le otto e quindici']],['16:45','',['sono le cinque meno un quarto','sono le quattro e quarantacinque','sono le sedici e quarantacinque']],['12:00','',["e mezzogiorno",'sono le dodici']]];
+const IN={e1:E1,e3:E3};
+const drawIn=id=>{$('#'+id).innerHTML=IN[id].map((q,i)=>{const k=id+'-'+i,v=S.inp[k]||'';const s=id==='e3'?`Che ore sono? <b>${q[0]}</b>`:esc(q[0]).replace('___','<b>___</b>');return`<div class="item"><div class="n">${i+1}</div><div><div class="s">${s}${q[1]?` <span class="hint">(${q[1]})</span>`:''}</div><div class="row"><input type="text" data-k="${k}" value="${esc(v)}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Ответ ${i+1}"${id==='e3'?' style="width:min(100%,420px)"':''}></div><div class="fix" id="f-${k}"></div></div></div>`}).join('')};
+drawIn('e1');drawIn('e3');
+const okIn=(id,i)=>{const v=norm(S.inp[id+'-'+i]);if(!v)return false;const a=IN[id][i][2].map(norm);return a.includes(v)||(id==='e3'&&(a.includes('sono '+v)||a.includes('e '+v)))};
+const checkIn=(id,show)=>IN[id].forEach((q,i)=>{const k=id+'-'+i,el=document.querySelector(`[data-k="${k}"]`),v=S.inp[k],ok=okIn(id,i),f=$('#f-'+k);el.classList.toggle('ok',!!v&&ok);el.classList.toggle('bad',!!v&&!ok);f.className='fix'+(ok?' good':'');f.textContent=ok&&v?'Giusto!':((v||show)?'→ '+q[2][0].replace("e l'una","È l'una").replace('e mezzogiorno','È mezzogiorno'):'')});
+document.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){S.inp[k]=e.target.value;e.target.classList.remove('ok','bad');save()}});
+document.addEventListener('click',e=>{const c=e.target.closest('[data-check]'),s=e.target.closest('[data-show]');if(c)checkIn(c.dataset.check,false);if(s)checkIn(s.dataset.show,true)});
+['e1','e3'].forEach(id=>{if(Object.keys(S.inp).some(k=>k.startsWith(id+'-')))checkIn(id,false)});
+
+/* choice exercises: [sentence, [options], correct index, explanation] */
+const E2=[['Domani ___ a Milano per lavoro.',['vado','vengo'],0,'Едешь куда-то – andare.'],['Marco, ___ alla mia festa sabato?',['vai','vieni'],1,'Зовешь туда, где будешь ты, – venire.'],['Io ___ dalla Russia.',['vado','vengo'],1,'Откуда ты – venire da.'],["Stasera ___ al cinema con un'amica.",['vado','vengo'],0,'Идешь куда-то – andare.'],['Sono a casa. Perché non ___ da me?',['vai','vieni'],1,'К собеседнику, к тебе – venire.'],['A luglio loro ___ in vacanza in Sicilia.',['vanno','vengono'],0,'Едут куда-то – andare.'],['Daria, a tavola! – ___ subito!',['Vado','Vengo'],1,'Когда зовут, отвечают Vengo! / Arrivo!'],['Noi ___ al cinema. ___ anche tu?',['andiamo … Vieni','veniamo … Vai'],0,'Мы идем – andare; присоединиться к нам – venire.']];
+const E2B=[['Nella mia città ___ molti parchi.',["c'è",'ci sono','è'],1,'Много парков – ci sono.'],['Sul tavolo ___ un libro.',["c'è",'ci sono','è'],0,'Сообщаем, что есть одна книга – c\'è.'],['Il libro ___ sul tavolo.',["c'è",'ci sono','è'],2,'Известная книга, говорим где она – è.'],['Scusi, ___ una farmacia qui vicino?',["c'è",'ci sono','è'],0,'Есть ли вообще – c\'è.'],['Dove ___ la farmacia?',["c'è",'ci sono','è'],2,'Где та самая – è (dov\'è).'],['Nel frigo non ___ latte.',["c'è",'ci sono','è'],0,'Нет молока – non c\'è.'],['In classe ___ dieci studenti.',["c'è",'ci sono','è'],1,'Десять – ci sono.'],['Oggi ___ il sole!',["c'è",'ci sono','è'],0,'C\'è il sole – солнечно.'],['___ domande?',["C'è",'Ci sono','È'],1,'Domande – мн. ч.'],['Pronto, ___ Marco?',["c'è",'ci sono','è'],0,'Марко на месте? – C\'è Marco?'],['A Roma ___ tante chiese.',["c'è",'ci sono','è'],1,'Много церквей – ci sono.'],['Marco ___ a casa.',["c'è",'ci sono','è'],2,'Известный человек, где он – è.']];
+const E3B=[['Comincio a lavorare ___ nove.',['alle',"all'",'a'],0,'alle + час.'],['Il film comincia ___ una.',['alle',"all'",'a'],1,"all'una – перед гласной."],['Pranzo ___ mezzogiorno.',['alle',"all'",'a'],2,'a mezzogiorno, a mezzanotte – без артикля.'],['Lavoro ___ nove alle cinque.',['alle','dalle','a'],1,'dalle … alle – с … до.'],['La lezione è ___ otto di sera.',['alle',"all'",'a'],0,'alle otto.'],['La palestra è aperta dalle sette ___ ventidue.',['alle','dalle','a'],0,'dalle … alle.']];
+const E4=[['Mi ___ la pizza.',['piace','piacciono'],0,'Одна вещь.'],['Mi ___ i film italiani.',['piace','piacciono'],1,'Много вещей.'],['Ti ___ leggere?',['piace','piacciono'],0,'С глаголом – всегда piace.'],['Non mi ___ gli spinaci.',['piace','piacciono'],1,'Много (spinaci – мн. ч.).'],['Mi ___ molto il mio lavoro.',['piace','piacciono'],0,'Одна вещь.'],['Mi ___ parlare con i miei pazienti.',['piace','piacciono'],0,'С глаголом – piace.'],['Ti ___ le canzoni italiane?',['piace','piacciono'],1,'Много вещей.'],['Mi ___ Roma e Venezia.',['piace','piacciono'],1,'Два города – piacciono.']];
+const E4B=[['Finisco ___ lavorare alle cinque.',['di','a','–'],0,'finire di + инф.'],["Comincio ___ studiare l'italiano.",['di','a','–'],1,'cominciare a + инф.'],['Ho bisogno ___ un caffè.',['di','a','–'],0,'avere bisogno di.'],['Faccio fatica ___ parlare velocemente.',['di','a','–'],1,'fare fatica a + инф.'],['Vado ___ studiare in biblioteca.',['di','a','–'],1,'andare a + инф.'],["Voglio ___ imparare l'italiano.",['di','a','–'],2,'После volere – без предлога.'],['Devo ___ lavorare stasera.',['di','a','–'],2,'После dovere – без предлога.'],['Sai ___ cucinare?',['di','a','–'],2,'После sapere – без предлога.']];
+const CH={e2:E2,e2b:E2B,e3b:E3B,e4:E4,e4b:E4B};
+const drawCh=id=>{$('#'+id).innerHTML=CH[id].map((q,i)=>{const k=id+'-'+i,p=S.ch[k];return`<div class="item"><div class="n">${i+1}</div><div><div class="s">${esc(q[0]).replace(/___/g,'<b>___</b>')}</div><div class="row" data-c="${k}">${q[1].map((o,j)=>{let c='';if(p!==undefined){if(j===q[2])c='right';else if(j===p)c='wrong'}return`<button class="${c}" data-j="${j}">${esc(o)}</button>`}).join('')}</div>${p!==undefined?`<div class="fix ${p===q[2]?'good':''}">${p===q[2]?'Giusto! ':''}${q[3]}</div>`:''}</div></div>`}).join('')};
+Object.keys(CH).forEach(drawCh);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-c] button');if(!b)return;const k=b.parentNode.dataset.c;if(S.ch[k]!==undefined)return;S.ch[k]=+b.dataset.j;drawCh(k.split('-')[0]);save()});
+
+const E5=[['Не знаю.',"Non lo so."],['Я не умею готовить.','Non so cucinare.'],['Мы должны работать, мы не можем прийти.','Dobbiamo lavorare, non possiamo venire.'],['Я работаю с девяти до пяти.','Lavoro dalle nove alle cinque.'],['Во сколько ты заканчиваешь работать?','A che ora finisci di lavorare?'],['Мне нравятся итальянские песни.','Mi piacciono le canzoni italiane.'],['Как же тяжело! Я устала.','Che fatica! Sono stanca.'],['Пойдешь со мной в кино в субботу? – С удовольствием!','Vieni con me al cinema sabato? – Volentieri!'],['По воскресеньям я сплю до обеда.','La domenica dormo fino a mezzogiorno.'],['Мой дядя живет в Риме, он учитель.','Mio zio abita a Roma, fa l\'insegnante.']];
+const drawTr=()=>{$('#e5').innerHTML=E5.map((q,i)=>{const k='e5-'+i,t=S.tr[k]||{};return`<div class="item"><div class="n">${i+1}</div><div><div class="s">${q[0]}</div><div class="row"><input type="text" data-tk="${k}" value="${esc(t.v||'')}" style="width:min(100%,520px)" autocomplete="off" spellcheck="false" aria-label="Перевод ${i+1}"></div>${t.open?`<div class="ans">${esc(q[1])}</div><div class="row" data-tm="${k}"><button class="${t.m===1?'right':''}" data-m="1">как у меня</button><button class="${t.m===0?'wrong':''}" data-m="0">была ошибка</button></div>`:`<button class="link" data-open="${k}">Показать ответ</button>`}</div></div>`}).join('')};
+drawTr();
+$('#e5').addEventListener('input',e=>{const k=e.target.dataset.tk;if(!k)return;S.tr[k]={...(S.tr[k]||{}),v:e.target.value};save()});
+$('#e5').addEventListener('click',e=>{const o=e.target.closest('[data-open]'),m=e.target.closest('[data-tm] button');if(o){const k=o.dataset.open;S.tr[k]={...(S.tr[k]||{}),open:1};drawTr();save()}if(m){const k=m.parentNode.dataset.tm;S.tr[k].m=+m.dataset.m;drawTr();save()}});
+
+
+function sum(){
+ const cIn=id=>IN[id].filter((q,i)=>okIn(id,i)).length;
+ const cCh=id=>CH[id].filter((q,i)=>S.ch[id+'-'+i]===q[2]).length;
+ const dCh=id=>CH[id].filter((q,i)=>S.ch[id+'-'+i]!==undefined).length;
+ const trOk=E5.filter((q,i)=>(S.tr['e5-'+i]||{}).m===1).length,trD=E5.filter((q,i)=>(S.tr['e5-'+i]||{}).m!==undefined).length;
+ const rows=[['День 1 · глаголы',cIn('e1'),E1.length],['День 2 · andare / venire',cCh('e2'),E2.length],['День 2 · c\'è / ci sono',cCh('e2b'),E2B.length],['День 3 · время словами',cIn('e3'),E3.length],['День 3 · alle / dalle',cCh('e3b'),E3B.length],['День 4 · piace / piacciono',cCh('e4'),E4.length],['День 4 · di / a',cCh('e4b'),E4B.length],['День 5 · перевод',trOk,E5.length]];
+ const tot=rows.reduce((a,r)=>a+r[2],0),ok=rows.reduce((a,r)=>a+r[1],0);
+ const done=Object.values(S.inp).filter(v=>v&&v.trim()).length+Object.keys(S.ch).length+trD,max=E1.length+E3.length+E2.length+E2B.length+E3B.length+E4.length+E4B.length+E5.length;
+ const p=Math.min(100,Math.round(done/max*100));$('#pfill').style.width=p+'%';$('#ptxt').textContent=`Сделано ${p}%`;
+ const errs=[];E1.forEach((q,i)=>{if(S.inp['e1-'+i]&&!okIn('e1',i))errs.push(`${q[1]}: «${S.inp['e1-'+i]}» → ${q[2][0]}`)});
+ const lines=['Compiti – settimana 1','',...rows.map(r=>`${r[0]}: ${r[1]} из ${r[2]}`),'',`Всего верно: ${ok} из ${tot}`];
+ if(errs.length)lines.push('','Ошибки в глаголах:',...errs);
+ $('#sum').textContent=lines.join('\n');
+}
+sum();
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#sum').textContent);$('#msg').textContent='Скопировано!'}catch(e){$('#msg').textContent='Не получилось – выдели текст ниже и скопируй вручную'}};
+let armed=false;$('#reset').onclick=()=>{if(!armed){armed=true;$('#reset').textContent='Точно? Нажми еще раз';setTimeout(()=>{armed=false;$('#reset').textContent='Начать заново'},4000);return}try{localStorage.removeItem(KEY)}catch(e){};location.reload()};
+}
+</script>
+</body>
+</html>
